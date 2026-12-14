@@ -74,7 +74,7 @@ export default function AcademiaS12LandingPage() {
       
         {!SHOW_SALES && <VipLeadModal />}
       <AcademiaHeader salesMode={SHOW_SALES} checkoutUrl={checkoutUrl} />
-      {SALES_PREVIEW && !CART_OPEN && <div className="fixed bottom-0 left-0 right-0 z-[60] bg-zinc-950 px-3 py-1 text-center text-xs text-amber-300">Prévia de vendas • site público permanece inalterado</div>}
+      {SALES_PREVIEW && !CART_OPEN && <div className="fixed bottom-0 left-0 right-0 z-[60] bg-zinc-950 px-3 py-1 text-center text-xs text-amber-300">Prévia de vendas • lançamento 22/12 às 19h (Brasília)</div>}
 
       {/* HERO SECTION */}
       <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-4 md:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 z-10 mt-10 md:mt-0">
@@ -82,14 +82,14 @@ export default function AcademiaS12LandingPage() {
 
         <div className="flex-1 space-y-6 text-center md:text-left">
           <div className="inline-block border border-amber-500/30 bg-amber-500/10 text-amber-400 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
-            Jornada S12 · técnica, leitura e blindagem mental
+            Jornada S12 · Natal e evolução em 2027
           </div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white uppercase leading-[0.9]" style={{ fontFamily: 'Impact, sans-serif, system-ui' }}>
             EVOLUA NO GOL COM DIREÇÃO. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">SEJA INABALÁVEL.</span>
           </h1>
           <p className="text-lg md:text-xl text-zinc-400 max-w-xl mx-auto md:mx-0">
-            Uma jornada de 12 semanas para goleiros amadores e atletas de base desenvolverem fundamentos, leitura de jogo, jogo com os pés e <strong>Blindagem Mental S12</strong> com aplicação prática.
+            Neste Natal, presenteie um goleiro com uma oportunidade de evolução. Uma jornada de 12 semanas para goleiros amadores e atletas de base desenvolverem fundamentos, leitura de jogo, jogo com os pés e <strong>Blindagem Mental S12</strong> com aplicação prática. Comece 2027 preparado para a próxima defesa.
           </p>
           
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
@@ -311,6 +311,15 @@ export default function AcademiaS12LandingPage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-5xl px-4 py-12 md:px-8" aria-labelledby="natal-s12">
+        <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-zinc-900 to-[#0c0d13] p-6 md:p-10">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-amber-400">Natal S12 • um presente para o futuro</p>
+          <h2 id="natal-s12" className="text-3xl font-black uppercase text-white md:text-5xl">O próximo ano começa com uma decisão.</h2>
+          <p className="mt-4 max-w-3xl text-lg text-zinc-300">Para quem ama defender ou quer incentivar um filho goleiro: uma jornada de aprendizado, disciplina, confiança e evolução dentro e fora do campo. Para menores de idade, a matrícula deve ser realizada pelo responsável.</p>
+          {SHOW_SALES ? <a href="#checkout" className="mt-6 inline-block rounded-lg bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 px-6 py-4 font-black uppercase text-zinc-950">Conhecer o investimento</a> : <p className="mt-6 font-bold text-amber-400">Abertura em 22 de dezembro, às 19h (Brasília).</p>}
+        </div>
+      </section>
+
       {/* OFERTA E CHECKOUT DINÂMICO */}
       <section id="checkout" className="py-24 bg-black relative">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-30"></div>
@@ -338,7 +347,7 @@ export default function AcademiaS12LandingPage() {
                 {SHOW_SALES && (
                   <div className="mb-8 space-y-3">
                     <p className="text-sm font-bold uppercase tracking-widest text-amber-400">Jornada S12 • matrícula</p>
-                    <p className="text-3xl font-black text-white md:text-4xl">Invista na sua próxima defesa.</p>
+                    <p className="text-3xl font-black text-white md:text-4xl">Presenteie com evolução. Comece 2027 mais preparado.</p>
                     <p className="text-xs font-bold uppercase tracking-widest text-zinc-400">Investimento oficial</p>
                     <p className="text-4xl font-black text-white md:text-5xl">R$ {PRICE}<span className="ml-2 text-sm font-medium text-zinc-400">à vista</span></p>
                     <p className="text-2xl font-black text-amber-400">ou 12x de R$ {INSTALLMENT}</p>
@@ -365,7 +374,7 @@ export default function AcademiaS12LandingPage() {
                   </div>
                   <p className="text-xs text-zinc-500">Você será direcionado à plataforma Hotmart para concluir sua matrícula.</p>
                 </div></> : <>
-                <p className="text-amber-400 font-bold mb-6">Inscrições em breve. Entre no grupo VIP para receber as novidades.</p>
+                <p className="text-amber-400 font-bold mb-6">Inscrições previstas para 22/12 às 19h (horário de Brasília). Entre no grupo VIP para acompanhar o lançamento.</p>
                 <button type="button" data-s12-vip-open className="w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 py-5 text-lg font-bold uppercase tracking-wider text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)]">ENTRAR NO GRUPO VIP</button></>}
               </div>
             </div>
