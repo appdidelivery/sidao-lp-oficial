@@ -8,7 +8,7 @@ const DiagnosticoS12 = dynamic(() => import("./diagnostico-s12"), {
   loading: () => <div className="min-h-[520px] animate-pulse bg-[#090A0F]" aria-hidden="true" />,
 });
 
-export default function DeferredDiagnosticoS12() {
+export default function DeferredDiagnosticoS12({ salesMode = false, checkoutUrl }: { salesMode?: boolean; checkoutUrl?: string } = {}) {
   const root = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -31,5 +31,5 @@ export default function DeferredDiagnosticoS12() {
     return () => observer.disconnect();
   }, [ready]);
 
-  return <div id="diagnostico" ref={root} className="scroll-mt-24">{ready ? <DiagnosticoS12 /> : <div className="min-h-[520px] bg-[#090A0F]" aria-hidden="true" />}</div>;
+  return <div id="diagnostico" ref={root} className="scroll-mt-24">{ready ? <DiagnosticoS12 salesMode={salesMode} checkoutUrl={checkoutUrl} /> : <div className="min-h-[520px] bg-[#090A0F]" aria-hidden="true" />}</div>;
 }
