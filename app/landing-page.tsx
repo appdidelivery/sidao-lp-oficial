@@ -13,7 +13,9 @@ import DeferredGamificacaoS12 from "./deferred-gamificacao-s12";
 import AcademiaHeader from "./academy-header";
 import VipLeadModal from "./vip-lead";
 
-const CART_OPEN = false;
+const rawCheckout = process.env.NEXT_PUBLIC_S12_CHECKOUT_URL?.trim() || "";
+const checkoutUrl = /^https:\/\/pay\.hotmart\.com\/[A-Za-z0-9]+(?:[/?#][^\s]*)?$/.test(rawCheckout) ? rawCheckout : "";
+const CART_OPEN = process.env.S12_CART_OPEN === "true" && Boolean(checkoutUrl);
 
 // --- DADOS DINÂMICOS DOS 3 CURSOS ---
 const COURSES_DATA = [
@@ -26,7 +28,7 @@ const COURSES_DATA = [
     desc: "Uma única jornada para goleiros amadores e atletas de base. O conteúdo central é o mesmo; o Diagnóstico S12 orienta o foco e cada semana ganha uma aplicação Essencial e um Desafio Base/Performance.",
     price: "29,64",
     totalPrice: "297,00",
-    checkoutLink: null,
+    checkoutLink: checkoutUrl,
     modules: [
       { title: "FASE 1 — BASE SEGURA", lessons: ["Semana 1: Diagnóstico S12, postura e ponto de partida", "Semana 2: pegada, quedas e segurança sob diferentes estímulos", "Semana 3: posicionamento, ângulo e tomada de espaço"] },
       { title: "FASE 2 — DOMÍNIO DO GOL", lessons: ["Semana 4: reflexo, reação e recuperação", "Semana 5: 1x1 — leitura, coragem e decisão", "Semana 6: bola aérea — tempo, impulsão e confiança"] },
@@ -39,6 +41,10 @@ const COURSES_DATA = [
 const currentCourse = COURSES_DATA[0];
 
 const FAQS = [
+  { question: "Quantos conteúdos e desafios estão previstos?", answer: "São 60 conteúdos, cinco entregas por semana, e 12 desafios oficiais. Os pilares são Técnica, Leitura, Mente e Rotina, com checkpoints nas semanas 3, 6, 9 e 12." },
+  { question: "O grupo VIP já faz parte das 12 semanas?", answer: "Não. O diagnóstico e as missões de aquecimento antecedem a matrícula. A jornada oficial começa após a inscrição." },
+  { question: "Posso desistir da compra?", answer: "Sim. Você pode exercer o direito de arrependimento em até sete dias, nos termos do artigo 49 do Código de Defesa do Consumidor, solicitando o reembolso pelos canais da Hotmart." },
+  { question: "A Jornada garante uma carreira profissional?", answer: "Não. A proposta é desenvolver competências do goleiro; resultados dependem da prática, dedicação e de outros fatores individuais." },
   { question: "A Jornada S12 serve para quem joga apenas no final de semana?", answer: "Sim. O goleiro amador segue a mesma jornada, com aplicação adaptada à rotina de quem tem pouco tempo para treinar e precisa priorizar fundamentos que realmente consegue praticar." },
   { question: "A Jornada S12 serve para atletas de base?", answer: "Sim. A trilha de base trabalha fundamentos, jogo com os pés, leitura, tomada de decisão e preparação mental. Se o atleta for menor de idade, o cadastro e a compra devem ser feitos pelo responsável." },
   { question: "Como funciona a Jornada S12?", answer: "São 12 semanas organizadas em quatro fases: Base Segura, Domínio do Gol, Goleiro Moderno e Blindagem Mental S12. Cada etapa combina explicação, demonstração, aplicação e um próximo passo prático." },
@@ -77,6 +83,7 @@ export default function AcademiaS12LandingPage() {
           </p>
           
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+            {CART_OPEN && <a href="#checkout" className="block w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 px-8 py-5 text-center text-lg font-bold uppercase text-zinc-950 sm:w-auto">Quero entrar na Jornada S12</a>}
             <a href="#diagnostico" className="block w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 px-10 py-5 text-center text-lg font-bold uppercase tracking-wider text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] sm:w-auto">FAZER DIAGNÓSTICO S12</a>
             <button type="button" data-s12-vip-open className="w-full rounded-sm border border-zinc-700 px-7 py-5 text-sm font-bold uppercase tracking-wider text-zinc-300 transition-colors hover:border-amber-500 hover:text-amber-400 sm:w-auto">Entrar direto no Grupo VIP</button>
           </div>
@@ -124,6 +131,19 @@ export default function AcademiaS12LandingPage() {
         </div>
       </section>
 
+      <section aria-labelledby="oportunidade-s12" className="mx-auto max-w-7xl px-4 py-16 md:px-8">
+        <p className="mb-3 text-sm font-bold uppercase tracking-widest text-amber-400">Uma oportunidade para goleiros e suas famílias</p>
+        <h2 id="oportunidade-s12" className="mb-4 text-3xl font-black uppercase text-white md:text-5xl">Não basta treinar mais. Treine com direção.</h2>
+        <p className="max-w-3xl text-lg text-zinc-400">Construa uma rotina de evolução dentro e fora do gol. A metodologia de Sidão conecta fundamentos, leitura de jogo, decisões sob pressão e preparação mental, com aplicações para goleiros amadores e atletas de base.</p>
+        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {["12 semanas","60 conteúdos","12 desafios","4 checkpoints"].map(item => <div key={item} className="rounded-xl border border-amber-500/30 bg-zinc-900 p-5 text-center font-bold text-amber-400">{item}</div>)}
+        </div>
+        <div className="mt-6 grid gap-3 md:grid-cols-4">
+          {[["Técnica","Fundamentos e aplicação no gol."],["Leitura","Posicionamento e tomada de decisão."],["Mente","Foco e reação ao erro."],["Rotina","Preparação e constância."]].map(([title,desc]) => <article key={title} className="rounded-xl border border-zinc-800 bg-zinc-900 p-5"><h3 className="font-bold text-white">{title}</h3><p className="mt-2 text-sm text-zinc-400">{desc}</p></article>)}
+        </div>
+        <p className="mt-6 text-zinc-300">Após a matrícula: aula → aplicação → Desafio S12 → check-in. Acompanhe sua evolução nas semanas 3, 6, 9 e 12. O aquecimento VIP não conta como parte da jornada oficial.</p>
+        <a href={CART_OPEN ? "#checkout" : "#diagnostico"} className="mt-6 inline-block rounded-md bg-amber-500 px-6 py-4 font-bold text-zinc-950">{CART_OPEN ? "Conhecer a oferta" : "Descobrir meu ponto de partida"}</a>
+      </section>
       <DeferredDiagnosticoS12 />
 
       {/* SELEÇÃO DINÂMICA DE CURSOS */}
@@ -306,16 +326,17 @@ export default function AcademiaS12LandingPage() {
                 {CART_OPEN && <p className="text-zinc-400 uppercase font-bold text-sm mb-2">Investimento</p>}
                 {CART_OPEN && (
                   <div className="mb-8">
-                    <p className="text-zinc-500 line-through text-lg">R$ {currentCourse.totalPrice}</p>
+                    <p className="text-zinc-400 text-sm">Pagamento à vista ou parcelado</p>
                     <div className="my-4">
                       <span className="text-2xl font-bold text-white mr-2">12x de</span>
                       <span className="text-5xl md:text-6xl font-black text-amber-500">R$ {currentCourse.price}</span>
                     </div>
-                    <p className="text-zinc-400 text-sm">* ou R$ {currentCourse.totalPrice} à vista</p>
+                    <p className="text-zinc-400 text-sm">R$ {currentCourse.totalPrice} à vista • total parcelado R$ 355,68. Confira as condições no checkout.</p>
                   </div>
                 )}
+                {CART_OPEN ? <><a href={checkoutUrl} className="w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 py-5 text-lg font-bold uppercase text-zinc-950">Quero fazer minha matrícula</a><p className="mt-4 text-sm text-zinc-400">Pagamento pela Hotmart • 7 dias de direito de arrependimento</p></> : <>
                 <p className="text-amber-400 font-bold mb-6">Inscrições em breve. Entre no grupo VIP para receber as novidades.</p>
-                <button type="button" data-s12-vip-open className="w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 py-5 text-lg font-bold uppercase tracking-wider text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)]">ENTRAR NO GRUPO VIP</button>
+                <button type="button" data-s12-vip-open className="w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 py-5 text-lg font-bold uppercase tracking-wider text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)]">ENTRAR NO GRUPO VIP</button></>}
               </div>
             </div>
           </div>
@@ -327,7 +348,7 @@ export default function AcademiaS12LandingPage() {
               </h2>
               <p className="text-2xl md:text-3xl font-bold text-white uppercase tracking-widest">DE GARANTIA INCONDICIONAL</p>
               <p className="text-zinc-400 max-w-3xl mx-auto text-lg">
-                Você tem, por lei, o direito de testar o produto. Se dentro desse período você achar que a metodologia não é pra você, basta um clique para solicitar o reembolso total. O risco é zero.
+                Você pode exercer o direito de arrependimento em até sete dias, nos termos do artigo 49 do Código de Defesa do Consumidor, solicitando o reembolso pelos canais da Hotmart.
               </p>
             </div>
           )}
