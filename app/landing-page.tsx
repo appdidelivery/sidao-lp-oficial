@@ -15,6 +15,9 @@ import VipLeadModal from "./vip-lead";
 
 // Hotlink oficial do produto informado pela equipe. Produção só abre com autorização explícita.
 const checkoutUrl = "https://go.hotmart.com/T107837326R";
+const PRICE = "1.899,00";
+const INSTALLMENT = "196,40";
+const INSTALLMENT_TOTAL = "2.356,80";
 const CART_OPEN = process.env.S12_CART_OPEN === "true";
 const SALES_PREVIEW = process.env.VERCEL_ENV === "preview";
 const SHOW_SALES = CART_OPEN || SALES_PREVIEW;
@@ -43,10 +46,9 @@ const currentCourse = COURSES_DATA[0];
 const FAQS = [
   { question: "Preciso ser goleiro profissional?", answer: "Não. A Jornada foi desenvolvida para goleiros amadores e atletas de base. As aplicações podem ser adaptadas à rotina real de treino." },
   { question: "Como funciona a liberação do conteúdo?", answer: "As semanas são liberadas progressivamente, a cada sete dias após a compra. Siga as aulas em ordem, pratique a aplicação e conclua o desafio e o check-in da semana." },
-  { question: "Qual o investimento e como posso pagar?", answer: "O valor oficial e as opções de pagamento são apresentados na oferta da Hotmart. Confira as condições antes de concluir a matrícula." },
+  { question: "Qual o investimento e como posso pagar?", answer: "O investimento oficial é R$ 1.899,00 à vista ou 12x de R$ 196,40 no cartão (total R$ 2.356,80). Confira as condições finais na Hotmart." },
   { question: "Meu filho pode participar?", answer: "Sim. Para atletas menores de idade, a compra deve ser realizada pelo responsável. As atividades devem ser alinhadas com o treinador e o responsável." },
   { question: "Quantos conteúdos e desafios estão previstos?", answer: "São 57 aulas em vídeo, 12 aplicações, 12 Desafios S12, 12 check-ins e quatro checkpoints nas semanas 3, 6, 9 e 12." },
-  { question: "O grupo VIP já faz parte das 12 semanas?", answer: "Não. O diagnóstico e as missões de aquecimento antecedem a matrícula. A jornada oficial começa após a inscrição." },
   { question: "Posso desistir da compra?", answer: "Sim. Você pode exercer o direito de arrependimento em até sete dias, nos termos do artigo 49 do Código de Defesa do Consumidor, solicitando o reembolso pelos canais da Hotmart." },
   { question: "A Jornada garante uma carreira profissional?", answer: "Não. A proposta é desenvolver competências do goleiro; resultados dependem da prática, dedicação e de outros fatores individuais." },
   { question: "A Jornada S12 serve para quem joga apenas no final de semana?", answer: "Sim. O goleiro amador segue a mesma jornada, com aplicação adaptada à rotina de quem tem pouco tempo para treinar e precisa priorizar fundamentos que realmente consegue praticar." },
@@ -67,8 +69,8 @@ export default function AcademiaS12LandingPage() {
     <div className="min-h-screen bg-[#090A0F] text-zinc-300 font-sans selection:bg-amber-500 selection:text-black overflow-x-hidden">
 
       
-        <VipLeadModal />
-      <AcademiaHeader />
+        {!SHOW_SALES && <VipLeadModal />}
+      <AcademiaHeader salesMode={SHOW_SALES} checkoutUrl={checkoutUrl} />
       {SALES_PREVIEW && !CART_OPEN && <div className="fixed bottom-0 left-0 right-0 z-[60] bg-zinc-950 px-3 py-1 text-center text-xs text-amber-300">Prévia de vendas • site público permanece inalterado</div>}
 
       {/* HERO SECTION */}
@@ -88,9 +90,9 @@ export default function AcademiaS12LandingPage() {
           </p>
           
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-            {SHOW_SALES && <a href="#checkout" className="block w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 px-8 py-5 text-center text-lg font-bold uppercase text-zinc-950 sm:w-auto">Quero entrar na Jornada S12</a>}
+            {SHOW_SALES && <a href={checkoutUrl} className="block w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 px-8 py-5 text-center text-lg font-bold uppercase text-zinc-950 sm:w-auto">Quero entrar na Jornada S12</a>}
             <a href="#diagnostico" className="block w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 px-10 py-5 text-center text-lg font-bold uppercase tracking-wider text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] sm:w-auto">FAZER DIAGNÓSTICO S12</a>
-            <button type="button" data-s12-vip-open className="w-full rounded-sm border border-zinc-700 px-7 py-5 text-sm font-bold uppercase tracking-wider text-zinc-300 transition-colors hover:border-amber-500 hover:text-amber-400 sm:w-auto">Entrar direto no Grupo VIP</button>
+            {!SHOW_SALES && <button type="button" data-s12-vip-open className="w-full rounded-sm border border-zinc-700 px-7 py-5 text-sm font-bold uppercase tracking-wider text-zinc-300 transition-colors hover:border-amber-500 hover:text-amber-400 sm:w-auto">Entrar direto no Grupo VIP</button>}
           </div>
           <p className="text-sm text-zinc-500 flex items-center justify-center md:justify-start gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-500" /> 7 perguntas · foco inicial · nível Essencial ou Base/Performance
@@ -146,10 +148,10 @@ export default function AcademiaS12LandingPage() {
         <div className="mt-6 grid gap-3 md:grid-cols-4">
           {[["Técnica","Fundamentos e aplicação no gol."],["Leitura","Posicionamento e tomada de decisão."],["Mente","Foco e reação ao erro."],["Rotina","Preparação e constância."]].map(([title,desc]) => <article key={title} className="rounded-xl border border-zinc-800 bg-zinc-900 p-5"><h3 className="font-bold text-white">{title}</h3><p className="mt-2 text-sm text-zinc-400">{desc}</p></article>)}
         </div>
-        <p className="mt-6 text-zinc-300">Após a matrícula, as semanas são liberadas a cada sete dias: aula → aplicação → Desafio S12 → check-in. Acompanhe sua evolução nas semanas 3, 6, 9 e 12. O aquecimento VIP não conta como parte da jornada oficial.</p>
-        <a href={SHOW_SALES ? "#checkout" : "#diagnostico"} className="mt-6 inline-block rounded-md bg-amber-500 px-6 py-4 font-bold text-zinc-950">{SHOW_SALES ? "Conhecer a oferta" : "Descobrir meu ponto de partida"}</a>
+        <p className="mt-6 text-zinc-300">Após a matrícula, as semanas são liberadas a cada sete dias: aula → aplicação → Desafio S12 → check-in. Acompanhe sua evolução nas semanas 3, 6, 9 e 12. A jornada oficial começa após a matrícula.</p>
+        <a href={SHOW_SALES ? checkoutUrl : "#diagnostico"} className="mt-6 inline-block rounded-md bg-amber-500 px-6 py-4 font-bold text-zinc-950">{SHOW_SALES ? "Quero fazer parte da Jornada" : "Descobrir meu ponto de partida"}</a>
       </section>
-      <DeferredDiagnosticoS12 />
+      <DeferredDiagnosticoS12 salesMode={SHOW_SALES} checkoutUrl={checkoutUrl} />
 
       {/* SELEÇÃO DINÂMICA DE CURSOS */}
       <section id="cursos" className="py-20 bg-zinc-950 border-t border-zinc-900 relative">
@@ -334,7 +336,10 @@ export default function AcademiaS12LandingPage() {
                   <div className="mb-8 space-y-3">
                     <p className="text-sm font-bold uppercase tracking-widest text-amber-400">Jornada S12 • matrícula</p>
                     <p className="text-3xl font-black text-white md:text-4xl">Invista na sua próxima defesa.</p>
-                    <p className="text-zinc-400">Consulte o valor oficial e as condições de pagamento diretamente na Hotmart.</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-zinc-400">Investimento oficial</p>
+                    <p className="text-4xl font-black text-white md:text-5xl">R$ {PRICE}<span className="ml-2 text-sm font-medium text-zinc-400">à vista</span></p>
+                    <p className="text-2xl font-black text-amber-400">ou 12x de R$ {INSTALLMENT}</p>
+                    <p className="text-sm text-zinc-400">No cartão • total parcelado R$ {INSTALLMENT_TOTAL}. Confira as condições finais na Hotmart.</p>
                   </div>
                 )}
                 {SHOW_SALES ? <><a href={checkoutUrl} className="w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 py-5 text-lg font-bold uppercase text-zinc-950">Quero fazer minha matrícula</a><p className="mt-4 text-sm text-zinc-400">Pagamento pela Hotmart • 7 dias de direito de arrependimento</p></> : <>
@@ -358,7 +363,7 @@ export default function AcademiaS12LandingPage() {
         </div>
       </section>
 
-      {SHOW_SALES && <div className="sticky bottom-6 z-40 mx-auto flex max-w-3xl justify-center px-4 md:hidden"><a href="#checkout" className="w-full rounded-lg bg-amber-500 px-5 py-4 text-center font-black uppercase text-zinc-950 shadow-2xl">Quero entrar na Jornada S12</a></div>}
+      {SHOW_SALES && <div className="fixed bottom-6 left-0 right-0 z-40 mx-auto flex max-w-3xl justify-center px-4 md:hidden"><a href={checkoutUrl} className="w-full rounded-lg bg-amber-500 px-5 py-4 text-center font-black uppercase text-zinc-950 shadow-2xl">Quero entrar na Jornada S12</a></div>}
       {/* FAQ E RODAPÉ */}
       <footer className="bg-[#090A0F] pt-20 pb-10 border-t border-zinc-900">
         <div className="max-w-4xl mx-auto px-4 md:px-8 mb-20">
