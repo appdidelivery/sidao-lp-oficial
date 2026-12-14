@@ -263,7 +263,7 @@ export default function DiagnosticoS12({ onCompleted, onJoinVip, salesMode = fal
               <p className="mt-4 text-sm text-zinc-500">O diagnóstico ajuda a identificar seu foco inicial. A Jornada S12 oficial, com 12 desafios e checkpoints, começa somente após a matrícula na Hotmart.</p>
 
               <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                {salesMode ? <a href={checkoutUrl} className="rounded-md bg-amber-500 px-7 py-4 font-black uppercase text-zinc-950">Quero fazer minha matrícula</a> : <button
+                {salesMode ? <a href={checkoutUrl} className="rounded-md bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 px-7 py-4 font-black uppercase text-zinc-950">Quero fazer minha matrícula</a> : <button
                   type="button"
                   onClick={() => {
                     if (onJoinVip) onJoinVip();
