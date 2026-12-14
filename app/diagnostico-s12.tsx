@@ -12,6 +12,8 @@ type DiagnosticResult = {
 type Props = {
   onCompleted?: (result: DiagnosticResult) => void;
   onJoinVip?: () => void;
+  salesMode?: boolean;
+  checkoutUrl?: string;
 };
 
 type Option = { value: string; label: string };
@@ -109,7 +111,7 @@ const FOCUS_LABELS: Record<string, { title: string; description: string }> = {
   },
 };
 
-export default function DiagnosticoS12({ onCompleted, onJoinVip }: Props = {}) {
+export default function DiagnosticoS12({ onCompleted, onJoinVip, salesMode = false, checkoutUrl = "#checkout" }: Props = {}) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<DiagnosticResult | null>(null);
@@ -258,10 +260,10 @@ export default function DiagnosticoS12({ onCompleted, onJoinVip }: Props = {}) {
               </p>
               <h3 className="text-3xl md:text-4xl font-black uppercase text-white">{resultCopy.title}</h3>
               <p className="mt-4 text-lg leading-relaxed text-zinc-400 max-w-2xl mx-auto">{resultCopy.description}</p>
-              <p className="mt-4 text-sm text-zinc-500">O diagnóstico orienta sua atenção durante o PPL. A Jornada S12 oficial, com 12 desafios e checkpoints, começa somente após a matrícula na Hotmart.</p>
+              <p className="mt-4 text-sm text-zinc-500">O diagnóstico ajuda a identificar seu foco inicial. A Jornada S12 oficial, com 12 desafios e checkpoints, começa somente após a matrícula na Hotmart.</p>
 
               <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-                <button
+                {salesMode ? <a href={checkoutUrl} className="rounded-md bg-amber-500 px-7 py-4 font-black uppercase text-zinc-950">Quero fazer minha matrícula</a> : <button
                   type="button"
                   onClick={() => {
                     if (onJoinVip) onJoinVip();
@@ -270,7 +272,7 @@ export default function DiagnosticoS12({ onCompleted, onJoinVip }: Props = {}) {
                   className="rounded-md bg-amber-500 px-7 py-4 font-black uppercase text-zinc-950"
                 >
                   Entrar no Grupo VIP
-                </button>
+                </button>}
                 <button type="button" onClick={restart} className="rounded-md border border-zinc-700 px-7 py-4 font-bold uppercase text-zinc-300">Refazer</button>
               </div>
             </div>
