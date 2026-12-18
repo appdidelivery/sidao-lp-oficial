@@ -91,7 +91,7 @@ export default function AcademiaS12LandingPage() {
           </p>
           
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-            {SHOW_SALES && <a href={checkoutUrl} className="block w-full rounded-sm bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 px-8 py-5 text-center text-lg font-bold uppercase text-zinc-950 sm:w-auto">Quero entrar na Jornada S12</a>}
+            {SHOW_SALES && <a href={checkoutUrl} className="block w-full rounded-sm bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 px-8 py-5 text-center text-lg font-bold uppercase text-zinc-950 sm:w-auto">Garantir minha vaga com 25% OFF</a>}
             <a href="#diagnostico" className="block w-full rounded-sm bg-gradient-to-r from-amber-600 to-amber-400 px-10 py-5 text-center text-lg font-bold uppercase tracking-wider text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] sm:w-auto">FAZER DIAGNÓSTICO S12</a>
             {!SHOW_SALES && <button type="button" data-s12-vip-open className="w-full rounded-sm border border-zinc-700 px-7 py-5 text-sm font-bold uppercase tracking-wider text-zinc-300 transition-colors hover:border-amber-500 hover:text-amber-400 sm:w-auto">Entrar direto no Grupo VIP</button>}
           </div>
@@ -150,7 +150,7 @@ export default function AcademiaS12LandingPage() {
           {[["Técnica","Fundamentos e aplicação no gol."],["Leitura","Posicionamento e tomada de decisão."],["Mente","Foco e reação ao erro."],["Rotina","Preparação e constância."]].map(([title,desc]) => <article key={title} className="rounded-xl border border-zinc-800 bg-zinc-900 p-5"><h3 className="font-bold text-white">{title}</h3><p className="mt-2 text-sm text-zinc-400">{desc}</p></article>)}
         </div>
         <p className="mt-6 text-zinc-300">Após a matrícula, as semanas são liberadas a cada sete dias: aula → aplicação → Desafio S12 → check-in. Acompanhe sua evolução nas semanas 3, 6, 9 e 12. A jornada oficial começa após a matrícula.</p>
-        <a href={SHOW_SALES ? checkoutUrl : "#diagnostico"} className={`mt-6 inline-block rounded-md px-6 py-4 font-bold text-zinc-950 ${SHOW_SALES ? "bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400" : "bg-amber-500"}`}>{SHOW_SALES ? "Quero fazer parte da Jornada" : "Descobrir meu ponto de partida"}</a>
+        <a href={SHOW_SALES ? checkoutUrl : "#diagnostico"} className={`mt-6 inline-block rounded-md px-6 py-4 font-bold text-zinc-950 ${SHOW_SALES ? "bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400" : "bg-amber-500"}`}>{SHOW_SALES ? "Garantir minha vaga com 25% OFF" : "Descobrir meu ponto de partida"}</a>
       </section>
       <DeferredDiagnosticoS12 salesMode={SHOW_SALES} checkoutUrl={checkoutUrl} />
 
@@ -314,7 +314,7 @@ export default function AcademiaS12LandingPage() {
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-amber-400">Natal S12 • um presente para o futuro</p>
           <h2 id="natal-s12" className="text-3xl font-black uppercase text-white md:text-5xl">O próximo ano começa com uma decisão.</h2>
           <p className="mt-4 max-w-3xl text-lg text-zinc-300">Para quem ama defender ou quer incentivar um filho goleiro: uma jornada de aprendizado, disciplina, confiança e evolução dentro e fora do campo. Para menores de idade, a matrícula deve ser realizada pelo responsável.</p>
-          {SHOW_SALES ? <a href="#checkout" className="mt-6 inline-block rounded-lg bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 px-6 py-4 font-black uppercase text-zinc-950">Conhecer o investimento</a> : <p className="mt-6 font-bold text-amber-400">Abertura em 22 de dezembro, às 19h (Brasília).</p>}
+          {SHOW_SALES ? <a href="#checkout" className="mt-6 inline-block rounded-lg bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 px-6 py-4 font-black uppercase text-zinc-950">Conhecer a oferta VIP</a> : <p className="mt-6 font-bold text-amber-400">Abertura em 22 de dezembro, às 19h (Brasília).</p>}
         </div>
       </section>
 
@@ -354,7 +354,7 @@ export default function AcademiaS12LandingPage() {
                     <p className="text-sm text-zinc-400">Desconto VIP aplicado automaticamente. Consulte as condições de parcelamento na Hotmart.</p>
                   </div>
                 )}
-                {SHOW_SALES ? <><a href={checkoutUrl} className="w-full rounded-sm bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 py-5 text-lg font-bold uppercase text-zinc-950">Quero fazer minha matrícula</a><div className="mt-5 w-full space-y-4">
+                {SHOW_SALES ? <><a href={checkoutUrl} className="w-full rounded-sm bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 py-5 text-lg font-bold uppercase text-zinc-950">Garantir minha vaga com 25% OFF</a><div className="mt-5 w-full space-y-4">
                   <div className="flex items-center justify-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-3 py-3">
                     <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
                     <span className="text-sm font-bold text-emerald-300">Compra segura pela Hotmart</span>
@@ -394,7 +394,7 @@ export default function AcademiaS12LandingPage() {
         </div>
       </section>
 
-      {SHOW_SALES && <div className="fixed bottom-6 left-0 right-0 z-40 mx-auto flex max-w-3xl justify-center px-4 md:hidden"><a href={checkoutUrl} className="w-full rounded-lg bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 px-5 py-4 text-center font-black uppercase text-zinc-950 ">Quero entrar na Jornada S12</a></div>}
+      {SHOW_SALES && <div className="fixed bottom-6 left-0 right-0 z-40 mx-auto flex max-w-3xl justify-center px-4 md:hidden"><a href={checkoutUrl} className="w-full rounded-lg bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 px-5 py-4 text-center font-black uppercase text-zinc-950 ">Garantir minha vaga com 25% OFF</a></div>}
       {/* FAQ E RODAPÉ */}
       <footer className="bg-[#090A0F] pt-20 pb-10 border-t border-zinc-900">
         <div className="max-w-4xl mx-auto px-4 md:px-8 mb-20">
