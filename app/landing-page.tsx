@@ -72,7 +72,7 @@ export default function AcademiaS12LandingPage() {
       
         {!SHOW_SALES && <VipLeadModal />}
       <AcademiaHeader salesMode={SHOW_SALES} checkoutUrl={checkoutUrl} />
-      {SALES_PREVIEW && !CART_OPEN && <div className="fixed bottom-0 left-0 right-0 z-[60] bg-zinc-950 px-3 py-1 text-center text-xs text-amber-300">Prévia de vendas • lançamento 22/12 às 19h (Brasília)</div>}
+      {SALES_PREVIEW && !CART_OPEN && <div className="fixed bottom-0 left-0 right-0 z-[60] bg-zinc-950 px-3 py-1 text-center text-xs text-amber-300">Prévia de vendas • lançamento 18/12 às 18h (Brasília)</div>}
 
       {/* HERO SECTION */}
       <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-4 md:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 z-10 mt-10 md:mt-0">
@@ -314,7 +314,7 @@ export default function AcademiaS12LandingPage() {
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-amber-400">Natal S12 • um presente para o futuro</p>
           <h2 id="natal-s12" className="text-3xl font-black uppercase text-white md:text-5xl">O próximo ano começa com uma decisão.</h2>
           <p className="mt-4 max-w-3xl text-lg text-zinc-300">Para quem ama defender ou quer incentivar um filho goleiro: uma jornada de aprendizado, disciplina, confiança e evolução dentro e fora do campo. Para menores de idade, a matrícula deve ser realizada pelo responsável.</p>
-          {SHOW_SALES ? <a href="#checkout" className="mt-6 inline-block rounded-lg bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 px-6 py-4 font-black uppercase text-zinc-950">Conhecer a oferta VIP</a> : <p className="mt-6 font-bold text-amber-400">Abertura em 22 de dezembro, às 19h (Brasília).</p>}
+          {SHOW_SALES ? <a href="#checkout" className="mt-6 inline-block rounded-lg bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 px-6 py-4 font-black uppercase text-zinc-950">Conhecer a oferta VIP</a> : <p className="mt-6 font-bold text-amber-400">Abertura em 18 de dezembro, às 18h (Brasília).</p>}
         </div>
       </section>
 
