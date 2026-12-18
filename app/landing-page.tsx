@@ -129,7 +129,7 @@ export default function AcademiaS12LandingPage() {
             <video
               className="absolute inset-0 h-full w-full object-cover"
               src="/video academia s12 institucionasidao.mp4"
-              poster="/thumb-1.webp"
+              poster="/capa-trailer-s12.webp"
               aria-label="Trailer oficial da Academia S12"
               controls
               preload="none"
