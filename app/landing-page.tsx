@@ -19,8 +19,6 @@ import VipLeadModal from "./vip-lead";
 const checkoutUrl = "https://pay.hotmart.com/T107837326R?bid=1797621466221&offDiscount=VIPS12";
 const PRICE = "1.424,25";
 const ORIGINAL_PRICE = "1.899,00";
-const INSTALLMENT = "196,40";
-const INSTALLMENT_TOTAL = "2.356,80";
 const CART_OPEN = true;
 const SALES_PREVIEW = process.env.VERCEL_ENV === "preview";
 const SHOW_SALES = CART_OPEN || SALES_PREVIEW;
