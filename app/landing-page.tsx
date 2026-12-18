@@ -47,7 +47,7 @@ const currentCourse = COURSES_DATA[0];
 const FAQS = [
   { question: "Preciso ser goleiro profissional?", answer: "Não. A Jornada foi desenvolvida para goleiros amadores e atletas de base. As aplicações podem ser adaptadas à rotina real de treino." },
   { question: "Como funciona a liberação do conteúdo?", answer: "As semanas são liberadas progressivamente, a cada sete dias após a compra. Siga as aulas em ordem, pratique a aplicação e conclua o desafio e o check-in da semana." },
-  { question: "Qual o investimento e como posso pagar?", answer: "De R$ 1.899,00 por apenas R$ 1.424,25 à vista, com desconto exclusivo de 25% para o Grupo VIP. Confira as condições de parcelamento na Hotmart." },
+  { question: "Qual o investimento e como posso pagar?", answer: "Com o desconto exclusivo de 25% para o Grupo VIP, o investimento passa de R$ 1.899,00 para R$ 1.424,25 à vista ou 12x de R$ 147,30 no cartão, com acréscimo (total parcelado de R$ 1.767,60). O desconto é aplicado automaticamente na Hotmart." },
   { question: "Meu filho pode participar?", answer: "Sim. Para atletas menores de idade, a compra deve ser realizada pelo responsável. As atividades devem ser alinhadas com o treinador e o responsável." },
   { question: "Quantos conteúdos e desafios estão previstos?", answer: "São 57 aulas em vídeo, 12 aplicações, 12 Desafios S12, 12 check-ins e quatro checkpoints nas semanas 3, 6, 9 e 12." },
   { question: "Posso desistir da compra?", answer: "Sim. Você pode exercer o direito de arrependimento em até sete dias, nos termos do artigo 49 do Código de Defesa do Consumidor, solicitando o reembolso pelos canais da Hotmart." },
@@ -349,9 +349,10 @@ export default function AcademiaS12LandingPage() {
                     <p className="text-sm font-black uppercase tracking-widest text-amber-400">Oferta exclusiva para o Grupo VIP</p>
                     <p className="text-3xl font-black text-emerald-400">25% OFF</p>
                     <p className="text-xl text-zinc-400 line-through">De R$ {ORIGINAL_PRICE}</p>
-                    <p className="text-4xl font-black text-white md:text-5xl">R$ {PRICE}<span className="ml-2 text-sm font-medium text-zinc-400">à vista</span></p>
-                    <p className="text-lg font-bold text-emerald-400">Economize R$ 474,75</p>
-                    <p className="text-sm text-zinc-400">Desconto VIP aplicado automaticamente. Consulte as condições de parcelamento na Hotmart.</p>
+                    <p className="text-4xl font-black text-white md:text-5xl">12x de R$ 147,30</p>
+                    <p className="text-xl font-bold text-white">Ou R$ {PRICE} à vista</p>
+                    <p className="text-lg font-bold text-emerald-400">Economize R$ 474,75 à vista</p>
+                    <p className="text-xs text-zinc-400">Parcelamento com acréscimo. Total parcelado: R$ 1.767,60. Desconto VIP aplicado automaticamente na Hotmart.</p>
                   </div>
                 )}
                 {SHOW_SALES ? <><a href={checkoutUrl} className="w-full rounded-sm bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 py-5 text-lg font-bold uppercase text-zinc-950">Garantir minha vaga com 25% OFF</a><div className="mt-5 w-full space-y-4">
