@@ -348,10 +348,12 @@ export default function AcademiaS12LandingPage() {
                   <div className="mb-8 space-y-3">
                     <p className="text-sm font-bold uppercase tracking-widest text-amber-400">Jornada S12 • matrícula</p>
                     <p className="text-3xl font-black text-white md:text-4xl">Presenteie com evolução. Comece 2027 mais preparado.</p>
-                    <p className="text-xs font-bold uppercase tracking-widest text-zinc-400">Investimento oficial</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-amber-400">Oferta exclusiva para o Grupo VIP</p>
+                    <p className="text-3xl font-black text-emerald-400">25% OFF</p>
+                    <p className="text-xl text-zinc-400 line-through">De R$ {ORIGINAL_PRICE}</p>
                     <p className="text-4xl font-black text-white md:text-5xl">R$ {PRICE}<span className="ml-2 text-sm font-medium text-zinc-400">à vista</span></p>
-                    <p className="text-2xl font-black text-amber-400">ou 12x de R$ {INSTALLMENT}</p>
-                    <p className="text-sm text-zinc-400">No cartão • total parcelado R$ {INSTALLMENT_TOTAL}. Confira as condições finais na Hotmart.</p>
+                    <p className="text-lg font-bold text-emerald-400">Economize R$ 474,75</p>
+                    <p className="text-sm text-zinc-400">Desconto VIP aplicado automaticamente. Consulte as condições de parcelamento na Hotmart.</p>
                   </div>
                 )}
                 {SHOW_SALES ? <><a href={checkoutUrl} className="w-full rounded-sm bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:brightness-110 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 py-5 text-lg font-bold uppercase text-zinc-950">Quero fazer minha matrícula</a><div className="mt-5 w-full space-y-4">
