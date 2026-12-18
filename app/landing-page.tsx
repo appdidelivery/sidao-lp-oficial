@@ -49,7 +49,7 @@ const currentCourse = COURSES_DATA[0];
 const FAQS = [
   { question: "Preciso ser goleiro profissional?", answer: "Não. A Jornada foi desenvolvida para goleiros amadores e atletas de base. As aplicações podem ser adaptadas à rotina real de treino." },
   { question: "Como funciona a liberação do conteúdo?", answer: "As semanas são liberadas progressivamente, a cada sete dias após a compra. Siga as aulas em ordem, pratique a aplicação e conclua o desafio e o check-in da semana." },
-  { question: "Qual o investimento e como posso pagar?", answer: "O investimento oficial é R$ 1.899,00 à vista ou 12x de R$ 196,40 no cartão (total R$ 2.356,80). Confira as condições finais na Hotmart." },
+  { question: "Qual o investimento e como posso pagar?", answer: "De R$ 1.899,00 por apenas R$ 1.424,25 à vista, com desconto exclusivo de 25% para o Grupo VIP. Confira as condições de parcelamento na Hotmart." },
   { question: "Meu filho pode participar?", answer: "Sim. Para atletas menores de idade, a compra deve ser realizada pelo responsável. As atividades devem ser alinhadas com o treinador e o responsável." },
   { question: "Quantos conteúdos e desafios estão previstos?", answer: "São 57 aulas em vídeo, 12 aplicações, 12 Desafios S12, 12 check-ins e quatro checkpoints nas semanas 3, 6, 9 e 12." },
   { question: "Posso desistir da compra?", answer: "Sim. Você pode exercer o direito de arrependimento em até sete dias, nos termos do artigo 49 do Código de Defesa do Consumidor, solicitando o reembolso pelos canais da Hotmart." },
